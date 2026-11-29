@@ -12,15 +12,17 @@ export function TodayHeader() {
 
   return (
     <header>
-      <Wordmark className="text-4xl" />
+      <div className="flex items-start justify-between">
+        <Wordmark className="text-4xl" />
+        <a href="/settings" className="btn-quiet -mr-2 -mt-2 flex items-center text-sm">
+          Settings
+        </a>
+      </div>
       <p className="mt-2 min-h-6 text-sm uppercase tracking-[0.2em] text-muted">{date ?? " "}</p>
-      <section className="mt-12" aria-label="Your daily principle">
+      <section className="mt-10" aria-label="Your daily principle">
         <p className="text-xs uppercase tracking-[0.2em] text-muted">Your daily principle</p>
-        <p className="mt-3 min-h-24 font-serif text-[2rem] leading-tight">
-          {now ? principleFor(now) : " "}
-        </p>
+        <p className="mt-3 min-h-20 font-serif text-[2rem] leading-tight">{now ? principleFor(now) : " "}</p>
       </section>
-      <p className="mt-8 text-muted">One thought. One decision. One action at a time.</p>
     </header>
   );
 }
