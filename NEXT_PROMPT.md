@@ -1,7 +1,7 @@
 # Next prompt
 
-Test step 2 on your phone first (60-second reset, Done, Library, airplane mode).
+First: add ANTHROPIC_API_KEY in Vercel (Settings → Environment Variables), tell Claude, then time yourself: open → committed in under 90 seconds.
 
 Then paste:
 
-> Step 2 works on my phone, offline too. Build step 3: typed thought → coach → reframe card → commitment, with the Zod fallback.
+> Step 3 works: typed thought to commitment in under 90 seconds. Build step 4: voice capture + transcription.

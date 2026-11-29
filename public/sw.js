@@ -3,8 +3,8 @@
    - /_next/static, fonts, icons: cache first (file names are content-hashed).
    - "warm": fetch every screen + the files it needs, so screens you haven't
      opened yet still work offline. Never caches redirects (e.g. to /login). */
-const VERSION = "today-v2";
-const PAGES = ["/", "/library", "/reset-60", "/settings"];
+const VERSION = "today-v3";
+const PAGES = ["/", "/reset", "/library", "/reset-60", "/settings"];
 const EXTRA = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 
 async function put(cache, url, res) {

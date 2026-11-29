@@ -52,6 +52,8 @@ export type SessionLite = { id: string; created_at: string; safety_flag: boolean
 export type Profile = {
   user_id: string;
   manifesto: string | null;
+  trusted_contact_name?: string | null;
+  trusted_contact_phone?: string | null;
   timezone: string;
   last_morning_page_on: string | null;
 };
@@ -231,7 +233,7 @@ async function doSync() {
       supabase.from("reframes").select("*").order("created_at", { ascending: false }),
       supabase.from("commitments").select("*").order("due_at"),
       supabase.from("sessions").select("id, created_at, safety_flag, loop_key").order("created_at"),
-      supabase.from("profile").select("user_id, manifesto, timezone, last_morning_page_on").maybeSingle(),
+      supabase.from("profile").select("user_id, manifesto, timezone, last_morning_page_on, trusted_contact_name, trusted_contact_phone").maybeSingle(),
     ]);
     if (loops.error || reframes.error || commitments.error || sessions.error) return;
 
@@ -364,6 +366,21 @@ export function markMorningPageSeen(day: string) {
     profile: state.profile ? { ...state.profile, last_morning_page_on: day } : state.profile,
   });
   enqueue({ table: "profile", kind: "patch", patch: { last_morning_page_on: day } });
+}
+
+/** A finished coach session, recorded server-side; mirror it locally so evidence updates at once. */
+export function recordSession(s: SessionLite) {
+  init();
+  if (state.sessions.some((x) => x.id === s.id)) return;
+  set({ sessions: [...state.sessions, s] });
+}
+
+export function addReframe(input: Omit<Reframe, "id" | "created_at" | "favorite" | "source">): Reframe {
+  init();
+  const r: Reframe = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), favorite: false, source: "session" };
+  set({ reframes: [r, ...state.reframes] });
+  enqueue({ table: "reframes", kind: "upsert", row: r });
+  return r;
 }
 
 export function clearLocal() {

@@ -1,9 +1,10 @@
 "use client";
 import { usePathname } from "next/navigation";
 
-// Phase 1 tabs. "Reset" joins when the coach ships (step 3).
+// Phase 1 tabs.
 const TABS = [
   { href: "/", label: "Today" },
+  { href: "/reset", label: "Reset" },
   { href: "/library", label: "Library" },
 ];
 

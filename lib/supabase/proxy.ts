@@ -49,6 +49,10 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  if (!ok && pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+
   if (!ok && !isPublic(pathname)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }

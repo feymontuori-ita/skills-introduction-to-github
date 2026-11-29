@@ -37,9 +37,17 @@ export function TodayScreen() {
       <main className="screen pb-28">
         <TodayHeader />
 
-        <a href="/reset-60" className="mt-10 flex min-h-20 flex-col justify-center rounded-3xl border border-brand px-6 active:bg-card">
-          <span className="font-serif text-2xl text-brand">60-second reset</span>
-          <span className="text-sm text-muted">Works offline. No thinking required.</span>
+        <a
+          href="/reset"
+          className="mt-10 flex min-h-36 flex-col justify-end rounded-[2rem] bg-brand-bg p-7 text-brand-ink active:bg-brand-pressed"
+        >
+          <span className="font-serif text-4xl leading-tight">What&apos;s on your mind?</span>
+          <span className="mt-1 text-sm opacity-80">Get it out. Get a reframe. Get moving.</span>
+        </a>
+
+        <a href="/reset-60" className="mt-3 flex min-h-16 items-center justify-between rounded-3xl border border-brand px-6 active:bg-card">
+          <span className="font-serif text-xl text-brand">60-second reset</span>
+          <span className="text-sm text-muted">Works offline</span>
         </a>
 
         {open.length > 0 && (

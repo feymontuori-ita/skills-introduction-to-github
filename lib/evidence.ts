@@ -5,7 +5,9 @@ import type { Commitment, SessionLite } from "@/lib/store";
 export type Evidence = { promisesKept: number; loopsInterrupted: number; daysShowedUp: number };
 
 export function computeEvidence(commitments: Commitment[], sessions: SessionLite[]): Evidence {
-  const real = sessions.filter((s) => !s.safety_flag);
+  // Actions, not feelings logged: a coach session counts once it ended in a commitment.
+  const committed = new Set(commitments.map((c) => c.session_id).filter(Boolean));
+  const real = sessions.filter((s) => !s.safety_flag && committed.has(s.id));
   const kept = commitments.filter((c) => c.status === "done");
   const quick = commitments.filter((c) => c.source === "quick_reset");
 
