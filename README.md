@@ -73,6 +73,6 @@ SQL lives in `supabase/migrations/`, applied in filename order (SQL Editor, or `
 ## Scripts
 - `npm run dev` / `npm run build` / `npm start`
 - `npm run lint`: type-check
-- `npm run icons`: re-render the PWA icons (needs Playwright)
+- Icons are drawn at build time by `app/icons/[file]/route.tsx`
 
 *A personal self-coaching tool. Not therapy or medical care.*

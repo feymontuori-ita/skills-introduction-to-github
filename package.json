@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit",
-    "icons": "node scripts/make-icons.mjs"
+    "lint": "tsc --noEmit"
   },
   "engines": {
     "node": ">=20"
