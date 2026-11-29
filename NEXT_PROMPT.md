@@ -1,7 +1,7 @@
 # Next prompt
 
-Step 1 checkpoint (needs you): Supabase Auth settings (Site URL, redirect URL, code in the email), then install on iPhone and log in with the code.
+Test step 2 on your phone first (60-second reset, Done, Library, airplane mode).
 
 Then paste:
 
-> Step 1 works on my phone. Build step 2: the Today screen, Library and 60-second reset with my seeded loops and reframes. No AI. Make it work fully offline after the first load.
+> Step 2 works on my phone, offline too. Build step 3: typed thought → coach → reframe card → commitment, with the Zod fallback.
