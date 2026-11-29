@@ -5,7 +5,7 @@
 ## Phase 1 (build order — one step at a time, verify at each checkpoint)
 
 - ☑ **1. Skeleton:** Next.js + Tailwind + design tokens + PWA manifest + Supabase auth locked to my email.
-  *Checkpoint: I can install it to my home screen and log in.* — verified on a mock Supabase in an iPhone viewport; ⏳ waiting on Fey's real-phone install + login.
+  *Checkpoint: I can install it to my home screen and log in.* — verified on a mock Supabase in an iPhone viewport. Supabase project + schema + email lock live; deployed to Vercel (production). ⏳ waiting on Supabase Auth settings (URL + email code) and Fey's real-phone install + login.
 - ☐ **2. Today screen + Library + 60-second reset** with seeded loops and reframes. No AI. *Checkpoint: works fully offline after first load.*
 - ☐ **3. Text → coach → reframe card → commitment.** *Checkpoint: typed thought to scheduled commitment < 90s; Zod fallback tested.*
 - ☐ **4. Voice capture + transcription.** *Checkpoint: iOS Safari + installed PWA; mic denial handled.*
@@ -33,4 +33,5 @@ Then: **pause the build. Use TODAY. for 7 days.**
 - (none yet)
 
 ## Session log
+- **2026-11-29:** Connected Supabase + Vercel. Applied migration, locked sign-ups, created Vercel project `today-app` with env vars, deployed by direct upload (Vercel isn't linked to GitHub, so deploys are pushed by Claude, not on git push).
 - **2026-11-26:** Step 1 built. Auth = email magic link + 6-digit code (code needed because iOS opens links in Safari, not the installed app). Sign-ups locked in 3 places. Full Phase 1 schema + RLS migrated up front.
