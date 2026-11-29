@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Recorder } from "@/components/recorder";
 import { SafetyScreen } from "@/components/safety-screen";
 import { TabBar } from "@/components/tab-bar";
 import { TodayLetters } from "@/components/today-letters";
 import { minutesFromNow, tonight } from "@/lib/day";
 import type { CoachOutput } from "@/lib/ai/schema";
+import { MIC_DENIED, startMic, takePendingMic, type Mic } from "@/lib/mic";
 import { looksUnsafe } from "@/lib/safety";
 import { addCommitment, addReframe, recordSession, useStore } from "@/lib/store";
 
@@ -41,6 +43,25 @@ export function ResetFlow() {
   const [custom, setCustom] = useState(() => localInputValue(new Date(Date.now() + 30 * 60_000)));
   const [minimum, setMinimum] = useState("");
   const started = useRef(Date.now());
+  const [mic, setMic] = useState<Mic | null>(null);
+  const [inputMode, setInputMode] = useState<"text" | "voice">("text");
+  const [heard, setHeard] = useState(false);
+
+  // Arrived from Today's button with the mic already open? Start recording right away.
+  useEffect(() => {
+    const m = takePendingMic();
+    if (m) setMic(m);
+    const p = new URLSearchParams(window.location.search).get("mic");
+    if (p === "denied") setError(MIC_DENIED);
+    else if (p === "unsupported" || p === "error") setError("Voice isn't available here. Typing works.");
+  }, []);
+
+  async function talk() {
+    setError(null);
+    const r = await startMic();
+    if (r.ok) setMic(r.mic);
+    else setError(r.reason === "denied" ? MIC_DENIED : "Voice isn't available here. Typing works.");
+  }
 
   useEffect(() => {
     if (stage !== "close") return;
@@ -90,7 +111,7 @@ export function ResetFlow() {
         thought,
         ...extra,
         localTime: new Date().toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }),
-        inputMode: "text",
+        inputMode,
         forceBad,
       }),
     });
@@ -141,7 +162,24 @@ export function ResetFlow() {
       <main className="screen pb-28">
         <TodayLetters at={LETTER[stage]} />
 
-        {(stage === "capture" || stage === "thinking") && (
+        {stage === "capture" && mic && (
+          <Recorder
+            mic={mic}
+            onText={(text) => {
+              setMic(null);
+              setThought(text);
+              setInputMode("voice");
+              setHeard(true);
+            }}
+            onFail={(msg) => {
+              setMic(null);
+              setError(msg);
+            }}
+            onCancel={() => setMic(null)}
+          />
+        )}
+
+        {(stage === "capture" || stage === "thinking") && !mic && (
           <form
             className="mt-10 flex flex-1 flex-col"
             onSubmit={(e) => {
@@ -150,22 +188,32 @@ export function ResetFlow() {
             }}
           >
             <label htmlFor="thought" className="font-serif text-4xl leading-tight">
-              What&apos;s on your mind?
+              {heard ? "Here's what I heard." : "What's on your mind?"}
             </label>
-            <p className="mt-2 text-muted">Say it messy. No one&apos;s grading this.</p>
+            <p className="mt-2 text-muted">{heard ? "Fix anything that's off, then go." : "Say it messy. No one's grading this."}</p>
+            {!thought && !heard && (
+              <button type="button" onClick={() => void talk()} className="mt-6 flex min-h-24 items-center justify-center rounded-[2rem] bg-brand-bg font-serif text-3xl text-brand-ink active:bg-brand-pressed">
+                Tap to talk
+              </button>
+            )}
             <textarea
               id="thought"
               value={thought}
               onChange={(e) => setThought(e.target.value)}
-              autoFocus
+              placeholder={heard ? "" : "Or type it here…"}
               rows={6}
               disabled={stage === "thinking"}
-              className="field mt-6 min-h-48 py-3 text-lg leading-relaxed"
+              className="field mt-4 min-h-40 py-3 text-lg leading-relaxed"
             />
             {error && <p className="mt-3 text-sm" role="status">{error} {error.includes("60-second") && <a className="text-brand underline" href="/reset-60">Open it</a>}</p>}
             <button className="btn-primary mt-6" disabled={!thought.trim() || stage === "thinking"}>
               {stage === "thinking" ? "Reading it back…" : "Read it back to me"}
             </button>
+            {heard && stage === "capture" && (
+              <button type="button" className="btn-quiet mt-2 self-center" onClick={() => { setThought(""); setHeard(false); void talk(); }}>
+                Record again
+              </button>
+            )}
           </form>
         )}
 
