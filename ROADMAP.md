@@ -30,7 +30,7 @@ Then: **pause the build. Use TODAY. for 7 days.**
 - ☐ Import insights from FEY OS / ChatGPT exports
 
 ## Later (requests parked to protect scope)
-- (none yet)
+- Custom domain for the app (only if it becomes more than a personal tool; a standard ~$12/yr domain is enough)
 
 ## Session log
 - **2026-11-29:** Connected Supabase + Vercel. Applied migration, locked sign-ups, created Vercel project `today-app` with env vars, deployed by direct upload (Vercel isn't linked to GitHub, so deploys are pushed by Claude, not on git push).
